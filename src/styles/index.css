@@ -1,0 +1,302 @@
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/geist-mono';
+@import 'tailwindcss';
+
+/* ─────────────────────────────────────────────────────────────
+   GRUPO KEGMA · tokens
+   Paleta: tinta naval + acero inoxidable + señales de proceso.
+   Cada unidad del grupo tiene su color (--color-unit-*).
+   ───────────────────────────────────────────────────────────── */
+@theme {
+  --font-sans: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+
+  --color-ink: #0a1626;
+  --color-ink-2: #11233a;
+  --color-navy: #1b3a5c;
+  --color-steel-50: #f5f7f9;
+  --color-steel-100: #eceff3;
+  --color-steel-200: #dde3e9;
+  --color-steel-300: #c3ccd6;
+  --color-steel-400: #94a1b0;
+  --color-steel-500: #66768a;
+  --color-steel-600: #47566a;
+  --color-signal: #2d7ff9;
+  --color-signal-soft: #8bb8ff;
+  --color-leaf: #3fb37f;
+  --color-pin: #e5383b;
+
+  --color-unit-kegma: #2d7ff9;
+  --color-unit-hellios: #f29a2e;
+  --color-unit-simsa: #22b8cf;
+  --color-unit-llc: #e5383b;
+
+  --text-12: 0.75rem;
+  --text-14: 0.875rem;
+  --text-16: 1rem;
+  --text-18: 1.125rem;
+  --text-24: 1.5rem;
+  --text-32: 2rem;
+  --text-40: 2.5rem;
+  --text-48: 3rem;
+  --text-56: 3.5rem;
+  --text-64: 4rem;
+  --text-80: 5rem;
+  --text-96: 6rem;
+  --text-120: 7.5rem;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --container-site: 88rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    scrollbar-gutter: stable;
+  }
+  body {
+    @apply bg-steel-50 font-sans text-ink antialiased;
+    font-stretch: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-signal);
+    color: white;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 3px;
+  }
+  img {
+    @apply block max-w-full;
+  }
+}
+
+@layer components {
+  /* Contenedor del sitio */
+  .wrap {
+    @apply mx-auto w-full max-w-site px-5 md:px-8 lg:px-12;
+  }
+
+  /* Titulares en Archivo expandida: el rasgo tipográfico de la marca */
+  .display,
+  .display-xl,
+  .display-lg,
+  .display-md {
+    font-stretch: 118%;
+    @apply font-[750] leading-[0.95] tracking-[-0.02em] text-balance;
+  }
+  .display-xl {
+    @apply text-48 md:text-80 xl:text-96;
+  }
+  .display-lg {
+    @apply text-40 md:text-56 xl:text-64;
+  }
+  .display-md {
+    @apply text-32 md:text-40 xl:text-48;
+  }
+  .display-sm {
+    font-stretch: 112%;
+    @apply text-24 font-bold leading-tight tracking-[-0.01em] md:text-32;
+  }
+  /* Parte ligera dentro de un titular (estilo «WHO we are») */
+  :is(.display, .display-xl, .display-lg, .display-md) .thin {
+    @apply font-[300];
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-3 font-mono text-12 font-medium tracking-[0.18em] uppercase;
+  }
+  .eyebrow::before {
+    content: '';
+    @apply h-px w-8 bg-current opacity-60;
+  }
+
+  .lead {
+    @apply text-18 leading-relaxed text-pretty md:text-24 md:leading-[1.45];
+  }
+  .body {
+    @apply text-16 leading-relaxed text-pretty md:text-18;
+  }
+
+  /* Botones */
+  .btn {
+    @apply inline-flex items-center gap-3 rounded-full px-6 py-3.5 text-14 font-semibold tracking-wide uppercase transition-[background,color,box-shadow,transform] duration-300 ease-out-expo;
+    font-stretch: 110%;
+  }
+  .btn:active {
+    transform: scale(0.98);
+  }
+  .btn svg {
+    @apply size-4 transition-transform duration-300 ease-out-expo;
+  }
+  .btn:hover svg {
+    transform: translateX(3px);
+  }
+  .btn-primary {
+    @apply bg-signal text-white hover:bg-white hover:text-ink;
+  }
+  .btn-light {
+    @apply bg-white text-ink hover:bg-signal hover:text-white;
+  }
+  .btn-ghost {
+    @apply text-current ring-1 ring-current/30 ring-inset hover:ring-current;
+  }
+  .btn-dark {
+    @apply bg-ink text-white hover:bg-signal;
+  }
+
+  /* Superficie oscura de las secciones de ingeniería */
+  .surface-ink {
+    @apply bg-ink text-white;
+    background-image:
+      radial-gradient(ellipse 60% 50% at 85% 0%, rgb(45 127 249 / 0.16), transparent 70%),
+      radial-gradient(ellipse 50% 40% at 0% 100%, rgb(63 179 127 / 0.08), transparent 70%);
+  }
+  /* Retícula técnica, como papel de plano */
+  .blueprint {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .blueprint-light {
+    background-image:
+      linear-gradient(to right, rgb(10 22 38 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(10 22 38 / 0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  /* Línea de proceso animada (motivo de flujo) */
+  .flow-dash {
+    stroke-dasharray: 6 10;
+    animation: flow 1.6s linear infinite;
+  }
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+}
+@keyframes header-solid {
+  to {
+    background-color: rgb(10 22 38 / 0.82);
+    border-color: rgb(255 255 255 / 0.08);
+    backdrop-filter: blur(16px) saturate(1.4);
+  }
+}
+
+/* ── Animaciones sin JavaScript ─────────────────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  /* Entrada del hero */
+  .intro > * {
+    animation: rise 1s var(--ease-out-expo) both;
+  }
+  .intro > *:nth-child(2) { animation-delay: 0.08s; }
+  .intro > *:nth-child(3) { animation-delay: 0.16s; }
+  .intro > *:nth-child(4) { animation-delay: 0.24s; }
+  .intro > *:nth-child(5) { animation-delay: 0.32s; }
+
+  /* Aparición ligada al scroll (Scroll-driven Animations) */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+    /* Encabezado: se vuelve sólido al bajar 120px */
+    .site-header {
+      animation: header-solid linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 120px;
+    }
+  }
+}
+@supports not (animation-timeline: view()) {
+  .site-header {
+    background-color: rgb(10 22 38 / 0.86);
+    backdrop-filter: blur(16px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-dash,
+  .marquee-track,
+  .pulse {
+    animation: none !important;
+  }
+}
+
+/* View Transitions entre páginas (React Router `viewTransition`) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+  animation-timing-function: var(--ease-out-expo);
+}
+::view-transition-old(root) {
+  animation-name: vt-out;
+}
+::view-transition-new(root) {
+  animation-name: vt-in;
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* Menú móvil con Popover API */
+.mobile-menu:popover-open {
+  display: flex;
+}
+.mobile-menu {
+  transition:
+    opacity 0.3s,
+    transform 0.4s var(--ease-out-expo),
+    display 0.4s allow-discrete,
+    overlay 0.4s allow-discrete;
+  opacity: 0;
+  transform: translateY(-12px);
+}
+.mobile-menu:popover-open {
+  opacity: 1;
+  transform: none;
+}
+@starting-style {
+  .mobile-menu:popover-open {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+.mobile-menu::backdrop {
+  background: rgb(10 22 38 / 0.5);
+}
