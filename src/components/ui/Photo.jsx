@@ -1,14 +1,17 @@
+import { publicPath } from '@/lib/publicPath'
+
 /**
  * Imagen del sitio. Mientras no exista la foto real (carpeta Drive del cliente) muestra un
  * marcador técnico con la descripción `label`. Para usar la foto basta con pasar `src`.
  */
+
 export default function Photo({ src, label, alt, className = '', ratio = 'aspect-[4/3]', tone = 'dark', fit = 'cover', priority = false, children }) {
   const dark = tone === 'dark'
   return (
     <figure className={`relative overflow-hidden ${ratio} ${className}`}>
       {src ? (
         <img
-          src={src}
+          src={publicPath(src)}
           alt={alt ?? label ?? ''}
           loading={priority ? 'eager' : 'lazy'}
           fetchPriority={priority ? 'high' : undefined}

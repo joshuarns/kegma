@@ -4,6 +4,7 @@ import Photo from '@/components/ui/Photo'
 import PageHero from '@/components/sections/PageHero'
 import SubnavCards from '@/components/sections/SubnavCards'
 import CtaBand from '@/components/sections/CtaBand'
+import { publicPath } from '@/lib/publicPath'
 
 /**
  * Plantilla de sub-página (servicios y líneas HELLIOS). Toda la información viene de
@@ -60,7 +61,7 @@ export default function DetailPage({ page, parent, base, siblings, accent = 'var
                 <ul className="mt-6 grid gap-3">
                   {page.partners.map((p) => (
                     <li key={p.name} className="flex h-24 items-center justify-center rounded-2xl bg-steel-50 px-6">
-                      <img src={p.logo} alt={p.name} loading="lazy" className="max-h-16 w-auto max-w-full object-contain" />
+                      <img src={publicPath(p.logo)} alt={p.name} loading="lazy" className="max-h-16 w-auto max-w-full object-contain" />
                     </li>
                   ))}
                 </ul>

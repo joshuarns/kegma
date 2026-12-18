@@ -6,6 +6,7 @@ import PageHero from '@/components/sections/PageHero'
 import SubnavCards from '@/components/sections/SubnavCards'
 import CtaBand from '@/components/sections/CtaBand'
 import { autoclaves as a, helliosLines } from '@/data/hellios'
+import { publicPath } from '@/lib/publicPath'
 
 const MAX = Math.max(...a.models.map((m) => m.capacity ?? 0))
 
@@ -59,7 +60,7 @@ function Screens() {
             aria-pressed={i === active}
             className={`overflow-hidden rounded-xl ring-2 transition ${i === active ? 'ring-unit-hellios' : 'opacity-60 ring-transparent hover:opacity-100'}`}
           >
-            <img src={sc.src} alt={sc.label} loading="lazy" className="aspect-[4/3] w-full bg-ink object-contain" />
+            <img src={publicPath(sc.src)} alt={sc.label} loading="lazy" className="aspect-[4/3] w-full bg-ink object-contain" />
           </button>
         ))}
       </div>

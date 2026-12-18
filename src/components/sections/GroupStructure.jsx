@@ -3,6 +3,7 @@ import { about, units } from '@/data/group'
 import Icon from '@/components/ui/Icon'
 import Logo from '@/components/ui/Logo'
 import SectionHead from '@/components/ui/SectionHead'
+import { publicPath } from '@/lib/publicPath'
 
 /** ¿Quiénes somos? + organigrama de las cuatro unidades del grupo. */
 export default function GroupStructure({ detailed = false }) {
@@ -39,7 +40,7 @@ export default function GroupStructure({ detailed = false }) {
                     <span className="h-1 w-10 rounded-full bg-(--unit) transition-[width] duration-500 ease-out-expo group-hover:w-20" />
                     <p className="mt-6 font-mono text-12 tracking-wider text-steel-500 uppercase">{u.tag}</p>
                     <h3 className="mt-5 flex h-16 items-center">
-                      <img src={u.logo} alt={`${u.name} ${u.suffix}`} loading="lazy" className="max-h-full max-w-[85%] object-contain object-left" />
+                      <img src={publicPath(u.logo)} alt={`${u.name} ${u.suffix}`} loading="lazy" className="max-h-full max-w-[85%] object-contain object-left" />
                     </h3>
                     <div className="mt-5 flex-1 space-y-3 text-16 leading-relaxed text-steel-600">
                       {detailed ? u.text.map((t) => <p key={t}>{t}</p>) : <p>{u.short}</p>}

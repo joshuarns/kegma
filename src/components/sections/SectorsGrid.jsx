@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 import { sectors, sectorsIntro } from '@/data/sectors'
 import Icon from '@/components/ui/Icon'
 import SectionHead from '@/components/ui/SectionHead'
+import { publicPath } from '@/lib/publicPath'
 
 /** Tarjetas de industria con textura de producto (cárnicos, lácteos…). */
 export function SectorCard({ sector, index, tall = false }) {
@@ -12,7 +13,7 @@ export function SectorCard({ sector, index, tall = false }) {
       style={{ backgroundColor: sector.tone }}
     >
       {sector.image ? (
-        <img src={sector.image} alt="" loading="lazy" className="absolute inset-0 -z-10 size-full object-cover transition-transform duration-[1.2s] ease-out-expo group-hover:scale-105" />
+        <img src={publicPath(sector.image)} alt="" loading="lazy" className="absolute inset-0 -z-10 size-full object-cover transition-transform duration-[1.2s] ease-out-expo group-hover:scale-105" />
       ) : (
         <div className="absolute inset-0 -z-10 opacity-40 blueprint" />
       )}

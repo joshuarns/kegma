@@ -4,3 +4,8 @@ dist-ssr
 public/api/config.php
 .DS_Store
 .claude/
+.cursor/
+.env
+.env.*
+*.local.json
+deploy.local.*
